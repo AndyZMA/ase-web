@@ -2,7 +2,7 @@ export interface Photo { id: number; src: string; alt: string }
 export const photos: Photo[] = [
   {
     "id": 0,
-    "src": "/photography/frame-01.jpg",
+    "src": "/photography/frane-01.jpeg",
     "alt": "Fotografía del archivo 1"
   },
   {
@@ -27,7 +27,7 @@ export const photos: Photo[] = [
   },
   {
     "id": 5,
-    "src": "/photography/frame-06.jpg",
+    "src": "/photography/frame-06.jpeg  ",
     "alt": "Fotografía del archivo 6"
   },
   {
@@ -37,7 +37,7 @@ export const photos: Photo[] = [
   },
   {
     "id": 7,
-    "src": "/photography/frame-08.jpg",
+    "src": "/photography/frame-08.jpeg",
     "alt": "Fotografía del archivo 8"
   },
   {

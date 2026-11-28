@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap');
+/* Bodoni Moda autoalojada (itálica, ejes opsz + wght). Todo el sitio usa solo la itálica. */
+@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
 
 :root {
   --wine: #720d1b;
   --wine-deep: #4a0a14; /* títulos sobre papel claro (01 y 04) */
   --paper: #eee7dc;
   --ink: #f3e9da;
-  --display: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif;
+  --display: 'Bodoni Moda Variable', 'Bodoni 72', Didot, Georgia, serif;
 }
 
 /* ───────── Base ───────── */
@@ -19,8 +20,11 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
 p{font:19px/1.6 Georgia;max-width:620px}
 
 h1,h2,.sub,.writing article{font-family:var(--display);font-style:italic;font-optical-sizing:auto;letter-spacing:-.035em}
-h1{font-size:clamp(44px,10vw,150px);font-weight:400;line-height:1.08;text-align:center;margin:5vh 0 0}
-h2{font-size:clamp(50px,9vw,120px);font-weight:400;line-height:1.03;margin:24px 0 55px}
+/* Títulos grandes: con opsz automático (=96 a >100px) Bodoni Moda adelgaza tanto los trazos finos
+   que t, a, b, r parecen cortadas. Se fija opsz medio, un poco más de peso y menos tracking negativo. */
+h1,h2{font-optical-sizing:none;font-variation-settings:'opsz' 36;font-weight:500;letter-spacing:-.02em}
+h1{font-size:clamp(44px,10vw,150px);line-height:1.08;text-align:center;margin:5vh 0 0}
+h2{font-size:clamp(50px,9vw,120px);line-height:1.03;margin:24px 0 55px}
 .sub{text-align:center;font-size:19px;margin:14px 0 40px}
 .eyebrow{font:12px monospace;letter-spacing:3px}
 

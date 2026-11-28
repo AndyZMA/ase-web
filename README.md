@@ -13,7 +13,7 @@ npm run preview
 Astro renderiza las secciones editoriales; React hidrata el carrusel y el archivo visual. `src/content/portfolio.ts` es la fuente local tipada; sustituirla por un adaptador Sanity cuando exista el proyecto CMS. `src/lib/liquid.ts` encapsula Canvas 2D y devuelve una función de limpieza. `src/lib/stack.ts` controla las secciones apiladas. Los recursos se extraen del prototipo a `public/`. CSS global conserva la cascada visual original; no se ha rediseñado.
 
 ## Publicación
-Netlify: importar repositorio, build `npm run build`, publicar `dist`. El prototipo lleva noindex (no es autenticación); no publicar sin permiso de la autora. Contacto pendiente. Las imágenes son las del prototipo, no originales de alta resolución. No hay CMS conectado. Google Fonts requiere conexión para Bodoni.
+Netlify: importar repositorio, build `npm run build`, publicar `dist`. El prototipo lleva noindex (no es autenticación); no publicar sin permiso de la autora. Contacto pendiente. Las imágenes son las del prototipo, no originales de alta resolución. No hay CMS conectado. Bodoni Moda va autoalojada (`@fontsource-variable/bodoni-moda`), sin dependencia de Google Fonts.
 
 ## Verificación manual
 Comprobar móvil y escritorio: carrusel y swipe, teclado y Escape en lightbox, revelado al entrar en pantalla, hilos tras redimensionar, secciones sticky, navegación a contacto y movimiento reducido. Revisar con fotografías originales antes de producción.
@@ -28,3 +28,4 @@ Comprobar móvil y escritorio: carrusel y swipe, teclado y Escape en lightbox, r
 - Carrusel: el swipe exige gesto horizontal (`touch-action: pan-y`), flechas ←/→ de teclado y `role="group"`.
 - `global.css` consolidado: variables (`--wine`, `--wine-deep`, `--paper`), sin reglas anuladas, botones con `.round-btn`.
 - Títulos de 01 y 04 usan `--wine-deep` (#4a0a14), contraste ≈ 9:1 sobre el papel con grano (antes ≈ 6.7:1).
+- Tipografía de títulos: con `font-optical-sizing:auto` Bodoni Moda usa `opsz` 96 en títulos grandes y los trazos finos (t, a, b, r) casi desaparecen. `h1`/`h2` fijan `opsz` 36, peso 500 y `letter-spacing:-.02em`. Si algún título grande se siente aún frágil, baja `opsz` (24–30) en `global.css`.

@@ -3,3 +3,9 @@
   publish = "dist"
 [build.environment]
   NODE_VERSION = "22"
+
+# La fuente no cambia: caché larga (evita revalidar en cada visita móvil)
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

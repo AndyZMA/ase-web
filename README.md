@@ -17,3 +17,7 @@ Netlify: importar repositorio, build `npm run build`, publicar `dist`. El protot
 
 ## Verificación manual
 Comprobar móvil y escritorio: carrusel y swipe, teclado y Escape en lightbox, revelado al entrar en pantalla, hilos tras redimensionar, secciones sticky, navegación a contacto y movimiento reducido. Revisar con fotografías originales antes de producción.
+
+## V8 — WebGL / GLSL
+
+`src/lib/liquid.ts` selects native WebGL 1 with raw GLSL shaders in `src/shaders/`. The previous Canvas 2D engine is retained in `liquid2d.ts`. No additional npm dependency is needed. The shader uses procedural noise, a moving reveal mask, texture distortion, pigment, highlights and droplets; it is not a physical fluid solver. At most two GPU reveals run concurrently; other prints use Canvas 2D. GPU resources are released after each reveal or unmount. Reduced motion skips the effect. Shader compilation, browser rendering and production build must be verified locally with `npm install`, `npm run check`, `npm run build`, and `npm run dev`.

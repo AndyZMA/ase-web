@@ -1,17 +1,105 @@
+import vertexSource from '../shaders/liquid.vert?raw';
+import fragmentSource from '../shaders/liquid.frag?raw';
+import { develop as develop2d } from './liquid2d';
+
+const DURATION = 3800;
+// Bound concurrent GPU contexts; excess prints use the existing CPU renderer.
+let activeContexts = 0;
+const MAX_CONTEXTS = 2;
+
+function compile(gl: WebGLRenderingContext, type: number, source: string) {
+  const shader = gl.createShader(type);
+  if (!shader) throw new Error('Shader allocation failed');
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    const message = gl.getShaderInfoLog(shader);
+    gl.deleteShader(shader);
+    throw new Error(message || 'Shader compilation failed');
+  }
+  return shader;
+}
+
 export function develop(host: HTMLElement, img: HTMLImageElement): () => void {
- if (!img.naturalWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
- const canvas=document.createElement('canvas');canvas.className='blood-bath';canvas.setAttribute('aria-hidden','true');host.append(canvas);
- const w=canvas.width=Math.min(600,Math.max(180,Math.round(host.clientWidth*1.5))),h=canvas.height=Math.round(w*img.naturalHeight/img.naturalWidth),ctx=canvas.getContext('2d');
- if (!ctx) { canvas.remove(); return () => {}; }
- const grain=document.createElement('canvas');grain.width=grain.height=128;const gc=grain.getContext('2d'); if (!gc) { canvas.remove(); return () => {}; } const gd=gc.createImageData(128,128);for(let i=0;i<gd.data.length;i+=4){let v=Math.random()*255;gd.data[i]=gd.data[i+1]=gd.data[i+2]=v;gd.data[i+3]=30;}gc.putImageData(gd,0,0);const pattern=ctx.createPattern(grain,'repeat');
- const drops=Array.from({length:17},(_,i)=>({x:(i*0.618033)%1,r:2+(i%5)*1.8,offset:12+(i*17)%65}));let start: number | undefined; let raf = 0;
- function frame(now: number){if(!ctx)return;if(!start)start=now;const p=Math.min(1,(now-start)/3400),t=p*5,base=-h*.32+p*h*1.68;
- const wave=(x: number)=>base+w*(.055*Math.sin(x/w*8+t*2)+.028*Math.sin(x/w*19-t*2.3)+.014*Math.sin(x/w*39+t));
- ctx.fillStyle='#d9cbbb';ctx.fillRect(0,0,w,h);ctx.save();ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w,0);for(let x=w;x>=0;x-=2)ctx.lineTo(x,wave(x)-w*.035);ctx.closePath();ctx.clip();ctx.drawImage(img,0,0,w,h);ctx.restore();
- const thickness=w*.25;ctx.beginPath();for(let x=0;x<=w;x+=2){let y=wave(x)-thickness*.55+Math.sin(x/w*12+t)*w*.02;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}for(let x=w;x>=0;x-=2)ctx.lineTo(x,wave(x)+thickness*(.65+.22*Math.sin(x/w*13-t)));ctx.closePath();const g=ctx.createLinearGradient(0,base-thickness,0,base+thickness);g.addColorStop(0,'rgba(78,0,13,0)');g.addColorStop(.25,'rgba(83,0,13,.7)');g.addColorStop(.46,'rgba(121,3,24,.96)');g.addColorStop(.66,'rgba(164,12,35,.98)');g.addColorStop(.85,'rgba(82,0,15,.94)');g.addColorStop(1,'rgba(111,0,20,.65)');ctx.fillStyle=g;ctx.fill();
- for(let j=0;j<3;j++){ctx.beginPath();for(let x=0;x<=w;x+=3){const y=wave(x)+thickness*(.08+j*.16)+Math.sin(x/w*17+t+j)*w*.012;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.strokeStyle=['rgba(255,177,168,.32)','rgba(250,115,116,.22)','rgba(49,0,8,.35)'][j];ctx.lineWidth=j===0?1.8:1;ctx.stroke();}
- for(const d of drops){let x=d.x*w,y=wave(x)+thickness*.72+d.offset*(.45+.55*Math.sin(p*Math.PI));ctx.beginPath();ctx.ellipse(x,y,d.r*w/400,d.r*1.7*w/400,0,0,Math.PI*2);ctx.fillStyle='rgba(105,0,20,.82)';ctx.fill();}
- if(pattern){ctx.fillStyle=pattern;ctx.fillRect(0,0,w,h);}if(p<1)raf = requestAnimationFrame(frame);else canvas.remove();}
- raf = requestAnimationFrame(frame);
- return () => { cancelAnimationFrame(raf); canvas.remove(); };
+  if (!img.naturalWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  if (activeContexts >= MAX_CONTEXTS) return develop2d(host, img);
+  const canvas = document.createElement('canvas');
+  canvas.className = 'blood-bath';
+  canvas.setAttribute('aria-hidden', 'true');
+  const width = Math.max(1, host.clientWidth);
+  const height = Math.max(1, host.clientHeight);
+  const scale = Math.min(1.5, 640 / Math.max(width, height));
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
+  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' });
+  if (!gl) return develop2d(host, img);
+  activeContexts++;
+  let raf = 0, stopped = false;
+  let fallback = () => {};
+  const shaders: WebGLShader[] = [];
+  const program = gl.createProgram();
+  const buffer = gl.createBuffer();
+  const texture = gl.createTexture();
+  function dispose() {
+    if (stopped) return;
+    stopped = true;
+    cancelAnimationFrame(raf);
+    canvas.removeEventListener('webglcontextlost', onLost);
+    gl!.deleteTexture(texture);
+    gl!.deleteBuffer(buffer);
+    gl!.deleteProgram(program);
+    shaders.forEach(shader => gl!.deleteShader(shader));
+    gl!.getExtension('WEBGL_lose_context')?.loseContext();
+    canvas.remove();
+    activeContexts--;
+  }
+  function onLost(event: Event) {
+    event.preventDefault();
+    dispose();
+    fallback = develop2d(host, img);
+  }
+  try {
+    if (!program || !buffer || !texture) throw new Error('GPU allocation failed');
+    shaders.push(compile(gl, gl.VERTEX_SHADER, vertexSource));
+    shaders.push(compile(gl, gl.FRAGMENT_SHADER, fragmentSource));
+    shaders.forEach(shader => gl.attachShader(program, shader));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Link failed');
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'aPosition');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    if (gl.getError() !== gl.NO_ERROR) throw new Error('Texture upload failed');
+    gl.uniform1i(gl.getUniformLocation(program, 'uPhoto'), 0);
+    gl.uniform1f(gl.getUniformLocation(program, 'uAspect'), width / height);
+    const progress = gl.getUniformLocation(program, 'uProgress');
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform1f(progress, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    host.append(canvas);
+    canvas.addEventListener('webglcontextlost', onLost);
+    let start: number | undefined;
+    function frame(now: number) {
+      if (stopped) return;
+      start ??= now;
+      const p = Math.min(1, (now - start) / DURATION);
+      gl!.uniform1f(progress, p);
+      gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
+      if (p < 1) raf = requestAnimationFrame(frame); else dispose();
+    }
+    raf = requestAnimationFrame(frame);
+  } catch {
+    dispose();
+    fallback = develop2d(host, img);
+  }
+  return () => { dispose(); fallback(); };
 }

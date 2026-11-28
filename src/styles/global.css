@@ -131,3 +131,19 @@ dialog button{float:right;margin-bottom:8px}
   .photo .peg{transform:none}
   .blood-bath{display:none}
 }
+
+/* Fix Bodoni Moda — Mobile */
+@media (max-width: 600px) {
+  h1,
+  h2 {
+    font-optical-sizing: none;
+    font-variation-settings: "opsz" 14;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 10.8vw, 72px);
+    line-height: 1.13;
+  }
+}

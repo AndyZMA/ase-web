@@ -7,7 +7,7 @@ export const photos: Photo[] = [
   },
   {
     "id": 1,
-    "src": "/photography/frame-02.jpg",
+    "src": "/photography/frame-02.jpeg",
     "alt": "Fotografía del archivo 2"
   },
   {

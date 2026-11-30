@@ -1,6 +1,9 @@
+
 ---
 import FilmArchive from "./FilmArchive";
-import { archivePhotos } from "../content/portfolio";
+import { getPhotography } from "../content/photography";
+
+const { archive: archivePhotos } = await getPhotography();
 ---
 
 <section class="section archive" id="archivo">

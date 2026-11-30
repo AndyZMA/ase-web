@@ -1,0 +1,405 @@
+
+.film-section {
+  --film-black: #141414;
+  --film-border: #383838;
+  --film-paper: #f3f0e9;
+  --film-amber: #c5a16b;
+  --film-muted: #aaa7a0;
+
+  padding: 48px 0;
+  min-width: 0;
+}
+
+/* Encabezado editorial */
+
+.film-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.film-eyebrow {
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.65;
+}
+
+.film-section-header h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -1.5px;
+  margin: 14px 0;
+}
+
+.film-section-header p {
+  font-size: 14px;
+  opacity: 0.65;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Controles */
+
+.film-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.film-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 200ms ease,
+              opacity 200ms ease;
+}
+
+.film-controls button:hover {
+  transform: translateY(-3px);
+  opacity: 0.7;
+}
+
+/* Cuerpo de la película */
+
+.film-reel {
+  position: relative;
+  padding: 12px 0;
+  background: var(--film-black);
+  color: var(--film-paper);
+  border-radius: 3px;
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.18),
+    0 3px 8px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+/* Perforaciones de 35 mm */
+
+.film-perforations {
+  height: 23px;
+  margin: 0 12px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='23'%3E%3Crect x='6' y='3' width='17' height='15' rx='2' fill='%23e8e4dc'/%3E%3C/svg%3E");
+
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Inscripciones del negativo */
+
+.film-stock-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  color: var(--film-amber);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+}
+
+.film-stock-bottom {
+  padding-top: 14px;
+}
+
+/* Carrusel */
+
+.film-track {
+  display: flex;
+  gap: 16px;
+  padding: 0 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.film-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fotogramas */
+
+.film-frame {
+  flex: 0 0 clamp(240px, 28vw, 310px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.film-frame-label,
+.film-frame-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--film-amber);
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 8px 2px;
+}
+
+.film-frame-button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--film-border);
+  background: #1c1c1c;
+  color: var(--film-paper);
+  text-align: left;
+  font-family: inherit;
+  overflow: hidden;
+  transition: border-color 300ms ease,
+              background 300ms ease;
+}
+
+.film-frame-button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.film-frame-button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Imagen */
+
+.film-frame-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    135deg,
+    #363636,
+    #1a1a1a
+  );
+  overflow: hidden;
+}
+
+.film-frame-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.08);
+  transition: transform 600ms ease,
+              filter 600ms ease;
+}
+
+.film-frame:hover .film-frame-image img {
+  transform: scale(1.06);
+  filter: grayscale(0%) contrast(1);
+}
+
+.film-frame:hover .film-frame-button {
+  border-color: var(--film-amber);
+  background: #242424;
+}
+
+/* Grano fotográfico */
+
+.film-frame-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+
+  mix-blend-mode: soft-light;
+}
+
+.film-frame-index {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 40px;
+  font-style: italic;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Información del fotograma */
+
+.film-frame-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 190px;
+  padding: 22px;
+}
+
+.film-frame-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--film-amber);
+}
+
+.film-frame-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.4;
+}
+
+.film-frame-content h3 {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  margin: 18px 0 10px;
+}
+
+.film-frame-content p {
+  color: var(--film-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.film-frame-status {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--film-border);
+  color: var(--film-muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Pie editorial */
+
+.film-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.film-caption span:first-child {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.film-caption span:last-child {
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+/* Accesibilidad */
+
+.film-controls button:focus-visible,
+.film-frame-button:focus-visible,
+.film-track:focus-visible {
+  outline: 2px solid var(--film-amber);
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .film-section {
+    padding: 32px 0;
+  }
+
+  .film-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .film-track {
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+
+  .film-frame {
+    flex-basis: 78%;
+  }
+
+  .film-stock-label {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    padding-inline: 16px;
+  }
+
+  .film-caption {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-section * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Alineación uniforme de los fotogramas */
+
+.film-track {
+  align-items: stretch;
+}
+
+.film-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+.film-frame-button {
+  flex: 1;
+}
+
+.film-frame-content {
+  flex: 1;
+  min-height: 220px;
+}
+
+.film-frame-image {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.film-frame-content p {
+  min-height: 3.4em;
+}
+
+/* Perforaciones adaptadas al cuarto oscuro */
+
+.studio-darkroom .film-perforations {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='23'%3E%3Crect x='6' y='3' width='17' height='15' rx='2' fill='%23493139'/%3E%3C/svg%3E");
+}
+
+/* Mayor profundidad en cada fotograma */
+
+.studio-darkroom .film-frame-button {
+  background: #191719;
+  border-color: #403439;
+}
+
+.studio-darkroom .film-frame-image {
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #30272c,
+    #191619 80%
+  );
+}
+
+.studio-darkroom .film-frame:hover .film-frame-button {
+  border-color: #c5a16b;
+
+  box-shadow:
+    0 0 24px rgba(197, 161, 107, 0.08);
+}

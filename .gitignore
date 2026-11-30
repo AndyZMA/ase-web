@@ -1,5 +1,44 @@
+
+# Dependencias
 node_modules/
+
+# Builds de producción
 dist/
+build/
+
+# Astro
 .astro/
-.env*
+
+# Sanity Studio
+.sanity/
+
+# Netlify
+.netlify/
+
+# Caché
+.cache/
+.vite/
+.turbo/
+
+# Variables de entorno y credenciales
+.env
+.env.*
 !.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Configuraciones locales del editor
+.vscode/
+.idea/
+
+# TypeScript
+*.tsbuildinfo

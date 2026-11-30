@@ -1,0 +1,588 @@
+
+.studio-dashboard {
+  --studio-bg: #f5f2ec;
+  --studio-surface: #fffcf4;
+  --studio-border: #d8d1c5;
+  --studio-text: #242321;
+  --studio-muted: #746f68;
+  --studio-accent: #792d3d;
+
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  font-family: Inter, Arial, sans-serif;
+
+  background-image: radial-gradient(
+    rgba(70, 55, 40, 0.045) 0.6px,
+    transparent 0.6px
+  );
+  background-size: 5px 5px;
+}
+
+.studio-dashboard * {
+  box-sizing: border-box;
+}
+
+.studio-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 72px 64px 32px;
+}
+
+/* =========================
+   BIENVENIDA
+========================= */
+
+.studio-welcome {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 80px;
+
+  padding: 32px 0 64px;
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.studio-welcome-content {
+  min-width: 0;
+}
+
+.studio-eyebrow {
+  display: inline-block;
+  color: var(--studio-accent);
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.studio-welcome h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(42px, 5.5vw, 84px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin: 24px 0;
+}
+
+.studio-welcome h1 em {
+  color: var(--studio-accent);
+  font-weight: 400;
+}
+
+.studio-subtitle {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--studio-muted);
+  margin: 16px 0;
+}
+
+.studio-description {
+  max-width: 460px;
+  color: var(--studio-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 24px 0;
+}
+
+/* =========================
+   LINK AL PORTAFOLIO
+========================= */
+
+.studio-portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 14px 24px;
+  margin-top: 12px;
+
+  background: var(--studio-accent);
+  color: #fffaf2;
+  border: 1px solid var(--studio-accent);
+  border-radius: 2px;
+
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+
+  transition:
+    background 250ms ease,
+    color 250ms ease,
+    transform 250ms ease;
+}
+
+.studio-portfolio-link:hover {
+  background: transparent;
+  color: var(--studio-accent);
+  transform: translateY(-3px);
+}
+
+/* =========================
+   NOTA DE CUMPLEAÑOS
+========================= */
+
+.studio-birthday-note {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+
+  padding: 48px 38px 36px;
+  margin: 20px 0;
+
+  background-color: #fffdf5;
+  color: #403830;
+
+  border: 1px solid #e8e1d4;
+  border-radius: 1px 3px 4px 2px;
+
+  box-shadow:
+    2px 4px 6px rgba(45, 35, 25, 0.04),
+    8px 14px 28px rgba(45, 35, 25, 0.10),
+    1px 2px 3px rgba(45, 35, 25, 0.06);
+
+  transform: rotate(-2deg);
+
+  transition:
+    transform 400ms ease,
+    box-shadow 400ms ease;
+}
+
+/* Textura del papel */
+
+.studio-birthday-note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.18'/%3E%3C/svg%3E");
+
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+
+/* Cinta adhesiva */
+
+.studio-birthday-note::after {
+  content: '';
+  position: absolute;
+
+  top: -15px;
+  left: 50%;
+
+  width: 112px;
+  height: 30px;
+
+  background: rgba(201, 177, 130, 0.45);
+
+  transform: translateX(-50%) rotate(4deg);
+
+  clip-path: polygon(
+    2% 0, 100% 3%, 97% 24%,
+    100% 45%, 97% 68%, 100% 100%,
+    0 97%, 3% 75%, 0 50%, 3% 25%
+  );
+
+  pointer-events: none;
+}
+
+.studio-birthday-note:hover {
+  transform: rotate(0deg) translateY(-4px);
+
+  box-shadow:
+    4px 8px 12px rgba(45, 35, 25, 0.06),
+    12px 22px 38px rgba(45, 35, 25, 0.13);
+}
+
+.studio-note-heading {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--studio-accent);
+  margin: 0 0 24px;
+}
+
+.studio-birthday-note p {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+  margin: 0 0 18px;
+}
+
+.studio-birthday-note .studio-note-ending {
+  color: var(--studio-accent);
+  font-size: 21px;
+  margin-top: 28px;
+  margin-bottom: 0;
+}
+
+/* =========================
+   PELÍCULA FOTOGRÁFICA
+========================= */
+
+.studio-dashboard .film-section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.studio-dashboard .film-eyebrow {
+  color: var(--studio-accent);
+  opacity: 1;
+}
+
+.studio-dashboard .film-section-header h2 {
+  color: var(--studio-text);
+}
+
+.studio-dashboard .film-section-header p {
+  color: var(--studio-muted);
+  opacity: 1;
+}
+
+.studio-dashboard .film-controls button {
+  border-color: var(--studio-border);
+  color: var(--studio-text);
+}
+
+.studio-dashboard .film-controls button:hover {
+  background: var(--studio-accent);
+  border-color: var(--studio-accent);
+  color: #fffaf2;
+  opacity: 1;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.studio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 28px 0 12px;
+
+  border-top: 1px solid var(--studio-border);
+
+  color: var(--studio-muted);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.studio-footer span:first-child {
+  color: var(--studio-accent);
+}
+
+/* =========================
+   ACCESIBILIDAD
+========================= */
+
+.studio-portfolio-link:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 4px;
+}
+
+.studio-dashboard::selection,
+.studio-dashboard *::selection {
+  background: #792d3d;
+  color: #fffaf2;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+  .studio-container {
+    padding: 48px 36px 24px;
+  }
+
+  .studio-welcome {
+    gap: 40px;
+  }
+
+  .studio-birthday-note {
+    padding: 38px 28px 28px;
+  }
+}
+
+@media (max-width: 800px) {
+  .studio-welcome {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 48px;
+  }
+
+  .studio-birthday-note {
+    justify-self: center;
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 600px) {
+  .studio-container {
+    padding: 32px 20px 20px;
+  }
+
+  .studio-welcome {
+    padding-top: 16px;
+  }
+
+  .studio-welcome h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .studio-birthday-note {
+    padding: 32px 24px;
+    transform: rotate(-1deg);
+  }
+
+  .studio-birthday-note p {
+    font-size: 15px;
+  }
+
+  .studio-dashboard .film-section {
+    padding-block: 36px;
+  }
+
+  .studio-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-dashboard * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =========================
+   HERO EDITORIAL
+========================= */
+
+.studio-hero {
+  position: relative;
+}
+
+.studio-hero .studio-container {
+  padding-bottom: 64px;
+}
+
+.studio-hero .studio-welcome {
+  border-bottom: none;
+  padding-bottom: 32px;
+}
+
+/* =========================
+   DARKROOM EXPERIENCE
+========================= */
+
+.studio-darkroom {
+  --studio-text: #ede6dc;
+  --studio-muted: #b5a8ab;
+  --studio-accent: #c5a16b;
+  --studio-border: #48343a;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 85vh;
+
+  background: #181416;
+  color: var(--studio-text);
+
+  border-top: 1px solid #322329;
+}
+
+.studio-darkroom .studio-container {
+  position: relative;
+  z-index: 1;
+
+  max-width: 1600px;
+  padding-top: 48px;
+  padding-bottom: 32px;
+}
+
+/* Iluminación ambiental */
+
+.darkroom-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(121, 45, 61, 0.38),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 0% 80%,
+      rgba(90, 25, 43, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      180deg,
+      #21171c 0%,
+      #181416 50%,
+      #110f10 100%
+    );
+}
+
+/* Grano ambiental */
+
+.studio-darkroom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+
+  opacity: 0.035;
+}
+
+/* Encabezado cinematográfico */
+
+.studio-darkroom .film-section {
+  padding: 48px 0 72px;
+}
+
+.studio-darkroom .film-section-header {
+  margin-bottom: 48px;
+}
+
+.studio-darkroom .film-eyebrow {
+  color: #c5a16b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.studio-darkroom .film-section-header h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6vw, 92px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  color: #ede6dc;
+
+  margin: 24px 0;
+}
+
+.studio-darkroom .film-section-header h2 em {
+  display: block;
+  color: #d5b6b9;
+  font-weight: 400;
+}
+
+.studio-darkroom .film-section-header p {
+  font-size: 15px;
+  color: #b5a8ab;
+}
+
+/* Controles del carrusel */
+
+.studio-darkroom .film-controls button {
+  width: 52px;
+  height: 52px;
+
+  color: #ede6dc;
+  border-color: #59434b;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.studio-darkroom .film-controls button:hover {
+  background: #792d3d;
+  border-color: #a4586a;
+  color: #fff;
+}
+
+/* Película */
+
+.studio-darkroom .film-reel {
+  background: #0c0c0c;
+
+  border: 1px solid #48343a;
+
+  box-shadow:
+    0 0 60px rgba(121, 45, 61, 0.12),
+    0 25px 60px rgba(0, 0, 0, 0.45);
+
+  padding-block: 18px;
+}
+
+/* Pie de página */
+
+.studio-darkroom .film-caption {
+  color: #b5a8ab;
+  opacity: 1;
+  padding-top: 24px;
+}
+
+.studio-darkroom .studio-footer {
+  border-color: #48343a;
+  color: #9c8d92;
+}
+
+.studio-darkroom .studio-footer span:first-child {
+  color: #c5a16b;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+  .studio-darkroom .studio-container {
+    padding-top: 24px;
+  }
+
+  .studio-darkroom .film-section-header h2 {
+    font-size: 58px;
+    letter-spacing: -2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .studio-hero .studio-container {
+    padding-bottom: 32px;
+  }
+
+  .studio-darkroom .film-section {
+    padding-block: 32px 48px;
+  }
+
+  .studio-darkroom .film-section-header h2 {
+    font-size: 44px;
+  }
+
+  .studio-darkroom .film-controls button {
+    width: 44px;
+    height: 44px;
+  }
+}

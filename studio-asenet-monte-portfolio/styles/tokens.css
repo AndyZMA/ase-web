@@ -1,0 +1,55 @@
+/* ============================================================
+   Tokens compartidos — Asenet Monte
+   Un solo archivo para el sitio y el CMS: si cambia un valor
+   aquí, los dos cambian. Reemplaza los valores marcados con
+   (igualar) por los que ya usa el sitio público.
+   ============================================================ */
+
+:root {
+  /* Papel y tinta (secciones claras del sitio) */
+  --am-paper: #e6dfcf;          /* (igualar) */
+  --am-paper-deep: #d9d0bc;
+  --am-ink: #1a1816;
+  --am-ink-soft: #50493f;
+
+  /* Negativo (secciones oscuras) */
+  --am-negative: #141412;       /* (igualar) */
+  --am-negative-raised: #1d1c19;
+  --am-line: #3a3832;
+  --am-bone: #ede9df;
+  --am-bone-soft: #b4b0a6;
+
+  /* Rojo del sitio: oscuro sobre papel, claro sobre negativo */
+  --am-blood: #7d1f1c;          /* (igualar) títulos sobre papel */
+  --am-blood-edge: #a8322b;     /* bordes sobre negativo */
+  --am-blood-text: #dc7c70;     /* texto e iconos sobre negativo */
+
+  /* Un color por proceso fotográfico (uno para borde, otro para texto) */
+  --am-silver: #b7b4aa;
+  --am-silver-text: #cfccc2;
+  --am-sepia: #b89466;
+  --am-sepia-text: #cfae82;
+  --am-skin: #c99a86;
+  --am-skin-text: #c99a86;
+  --am-cyan: #6f93a3;
+  --am-cyan-text: #8fb1c0;
+
+  /* Tipografía (igualar con la del sitio) */
+  --am-font-display: Georgia, "Times New Roman", serif;
+  --am-font-ui: Inter, system-ui, Arial, sans-serif;
+
+  /* Fotografías de la propia obra.
+     Por ahora apuntan al sitio publicado; cuando puedas, cópialas
+     a la carpeta pública del CMS y cambia estas rutas. */
+  --am-photo-archivo: url("https://asenet-monte-portfolio.netlify.app/photography/frame-07.jpg");
+  --am-photo-investigacion: url("https://asenet-monte-portfolio.netlify.app/photography/lab2.jpeg");
+  --am-photo-escritura: url("https://asenet-monte-portfolio.netlify.app/photography/frame-05.jpg");
+  --am-photo-sobre-mi: url("https://asenet-monte-portfolio.netlify.app/photography/asenet-portrait.jpeg");
+  --am-photo-contacto: url("https://asenet-monte-portfolio.netlify.app/photography/frame-08.jpeg");
+  --am-photo-strip-1: url("https://asenet-monte-portfolio.netlify.app/photography/frame-06.jpeg");
+  --am-photo-strip-2: url("https://asenet-monte-portfolio.netlify.app/photography/frane-01.jpeg");
+  --am-photo-strip-3: url("https://asenet-monte-portfolio.netlify.app/photography/frame-02.jpeg");
+
+  /* Grano de película, muy sutil */
+  --am-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

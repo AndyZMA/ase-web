@@ -88,9 +88,8 @@ footer{position:relative;z-index:6;background:var(--wine);padding:30px 8vw;borde
 .research:before{opacity:1;filter:brightness(1.8) saturate(1.25)}
 
 /* ───────── 04 Escritura ───────── */
-.writing{z-index:4;background-color:var(--paper);color:var(--wine)}
-.writing:after{opacity:.37}
-.writing article{border-top:1px solid #720d1b55;padding:24px 0;font-size:24px}
+.writing{z-index:4;overflow:hidden;background:#e4dbce url(/textures/marble-wall.webp) center/cover no-repeat;color:var(--wine)}
+.writing::before,.writing::after{content:none}
 
 /* ───────── 05 Contacto ───────── */
 .talk{z-index:5;background:var(--wine);display:flex;flex-direction:column;justify-content:center;gap:24px;overflow:hidden}

@@ -15,6 +15,7 @@ import {
 import FilmFrame from './FilmFrame'
 import '../styles/filmstrip.css'
 import photographyFrame from '../assets/frames/frame-05.jpg'
+import writingFrame from  '../assets/frames/writing.avif'
 const frames = [
    {
     number: '01',
@@ -34,7 +35,7 @@ const frames = [
     number: '03',
     title: 'Escritura',
     description: 'Un espacio para el pensamiento y las palabras.',
-    image: '/static/frames/writing.webp',
+    image: writingFrame,
     icon: <Feather />,
   },
   {

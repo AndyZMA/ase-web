@@ -1,1 +1,84 @@
-<section class="section writing"><div class="eyebrow">04 / ESCRITURA</div><h2>Pensar también<br/>es mirar.</h2><article>Literatura y ensayo</article><article>Teoría del arte</article><article>Investigación visual</article><p>Un espacio para futuros ensayos y preguntas sobre aquello que la imagen puede decir, y aquello que permanece fuera de ella.</p></section>
+---
+const writings = [{
+  id: '001', title: 'Sobre la violencia epistémica', author: 'Asenet Monte González',
+  format: 'PDF · 3 páginas',
+  excerpt: 'Nunca, en ninguna época, se ha podido definir el concepto de mujer y, aun así, me parece que ya es un concepto que habita lo suficiente como para desear aquello que se ha implantado en el término.',
+  url: '/writing/sobre-la-violencia-epistemica.pdf'
+}];
+---
+<section class="section writing" id="escritura">
+  <div class="eyebrow">04 / ESCRITURA</div>
+  <div class="writing-intro">
+    <div class="writing-copy">
+      <h2 class="engraved">Pensar también<br/>es mirar.</h2>
+      <p>Un espacio para ensayos y preguntas sobre aquello que la imagen puede decir, y aquello que permanece fuera de ella.</p>
+    </div>
+    <figure class="philosopher" data-relief>
+      <div class="relief-stage"><div class="relief-object"><img src="/writing/hypatia.webp" alt="Relieve artístico inspirado en Hipatia de Alejandría" width="1232" height="1277" loading="lazy" decoding="async" draggable="false" /></div></div>
+      <figcaption>FIG. I / HIPATIA DE ALEJANDRÍA</figcaption>
+    </figure>
+  </div>
+  <div class="writing-index">
+    <div class="index-heading"><span>ÍNDICE DE ESCRITOS</span><span>{String(writings.length).padStart(2,'0')} DOCUMENTO</span></div>
+    {writings.map(work => (
+      <details class="writing-entry">
+        <summary><span class="entry-number">{work.id}</span><div class="entry-info"><h3 class="engraved">{work.title}</h3><span class="entry-meta">{work.author} / {work.format}</span></div><span class="entry-icon" aria-hidden="true">+</span></summary>
+        <div class="manuscript">
+          <div class="manuscript-header"><span>ARCHIVO / {work.id}</span><span>{work.format}</span></div>
+          <h3>{work.title}</h3><span>{work.author}</span>
+          <p>{work.excerpt}</p>
+          <a class="read-document" href={work.url} target="_blank" rel="noopener noreferrer">Leer documento completo ↗</a>
+          <div class="manuscript-footer">— {work.id} —</div>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>
+<script>
+  function initRelief() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLElement>('[data-relief]').forEach(figure => {
+      if (figure.dataset.initialized) return;
+      figure.dataset.initialized = 'true';
+      let frame = 0;
+      figure.addEventListener('pointermove', event => {
+        const b = figure.getBoundingClientRect();
+        const x = Math.max(-1,Math.min(1,2*(event.clientX-b.left)/b.width-1));
+        const y = Math.max(-1,Math.min(1,2*(event.clientY-b.top)/b.height-1));
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          figure.style.setProperty('--rx',`${-y*4}deg`);
+          figure.style.setProperty('--ry',`${x*4}deg`);
+          figure.style.setProperty('--sx',`${14-x*9}px`);
+          figure.style.setProperty('--sy',`${18-y*9}px`);
+          figure.style.setProperty('--lift','12px');
+        });
+      });
+      figure.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(frame);
+        for (const name of ['--rx','--ry','--sx','--sy','--lift']) figure.style.removeProperty(name);
+      });
+    });
+  }
+  initRelief();
+  document.addEventListener('astro:page-load',initRelief);
+</script>
+<style>
+.writing-intro{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center;gap:clamp(25px,5vw,80px);margin-bottom:clamp(45px,7vw,100px)}
+.writing-copy h2{font-size:clamp(50px,6.8vw,120px);margin:24px 0 32px;line-height:1.05}
+.writing-copy p{max-width:580px;margin:0;line-height:1.7}
+.engraved{color:var(--wine-deep);text-shadow:0 -1px 1px #2b110c88,0 1px 0 #fffcef,0 2px 2px #fff8eb88}
+.philosopher{--rx:0deg;--ry:0deg;--sx:14px;--sy:18px;--lift:0px;width:100%;max-width:440px;justify-self:end;margin:0}
+.relief-stage{perspective:1100px}.relief-object{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--lift));transition:transform .35s ease}
+.relief-object img{display:block;width:100%;height:auto;max-height:510px;object-fit:contain;user-select:none;filter:drop-shadow(2px 3px 2px #3a2a1b44) drop-shadow(var(--sx) var(--sy) 14px #3a2a1b55);transition:filter .35s ease}
+.philosopher figcaption{text-align:center;margin-top:30px;font:10px monospace;letter-spacing:2px}
+.index-heading,.manuscript-header{display:flex;justify-content:space-between;gap:15px;padding-bottom:20px;font:11px monospace;letter-spacing:2px}
+.writing-entry{border-top:1px solid #4e342252;box-shadow:inset 0 1px 0 #fffaf0bb}.writing-entry:last-child{border-bottom:1px solid #4e342252}
+.writing-entry summary{display:grid;grid-template-columns:65px minmax(0,1fr) 35px;align-items:center;gap:20px;padding:30px 0;cursor:pointer;list-style:none}.writing-entry summary::-webkit-details-marker{display:none}.writing-entry summary::marker{content:''}.writing-entry summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.entry-number,.entry-meta{font:11px monospace;letter-spacing:1.5px}.entry-info h3,.manuscript h3{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,54px);line-height:1.15;margin:0 0 10px}.entry-info h3{transition:transform .35s ease}.entry-icon{font:30px Georgia;text-align:center;transition:transform .35s ease}.writing-entry[open] .entry-icon{transform:rotate(45deg)}
+@media(hover:hover){.writing-entry summary:hover h3{transform:translateX(6px)}}
+.manuscript{max-width:760px;margin:15px auto 50px;padding:clamp(25px,5vw,65px);background:linear-gradient(135deg,#f7f0e5,#eee4d3);color:var(--wine-deep);box-shadow:1px 2px 3px #39271525,8px 12px 30px #39271525;transform:rotate(-.5deg);animation:manuscript-in .5s ease both}.manuscript h3{margin:25px 0 12px}.manuscript p{margin:30px 0;font-size:18px}.read-document{display:block;width:fit-content;margin-top:35px;padding-bottom:8px;border-bottom:1px solid currentColor;font:12px monospace;letter-spacing:1px}.read-document:hover{opacity:.65}.manuscript-footer{text-align:center;margin-top:45px;font:11px monospace}
+@keyframes manuscript-in{from{opacity:0;transform:translateY(-12px) rotate(-1.5deg)}to{opacity:1;transform:translateY(0) rotate(-.5deg)}}
+@media(max-width:768px){.writing-intro{grid-template-columns:1fr;gap:40px}.writing-copy h2{font-size:clamp(46px,10vw,80px)}.philosopher{justify-self:center;max-width:260px}.relief-object img{max-height:320px}.writing-entry summary{grid-template-columns:32px minmax(0,1fr) 24px;gap:12px;padding:24px 0}.entry-meta,.index-heading{font-size:9px;letter-spacing:1px}.manuscript{transform:none;animation:none}}
+@media(prefers-reduced-motion:reduce){.relief-object,.relief-object img,.entry-info h3,.entry-icon{transition:none}.relief-object,.manuscript{transform:none}.manuscript{animation:none}}
+</style>

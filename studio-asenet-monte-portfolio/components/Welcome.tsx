@@ -44,7 +44,7 @@ export default function Welcome() {
       >
 
         <h2 className="studio-note-heading">
-          Para ti,
+          Ase:
         </h2>
 
         <p>
